@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entries — Midhun Clinic</title>
+  <meta name="description" content="View and manage all billing entries">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🏥</div>
+        <div>
+          <h2>Midhun Clinic</h2>
+          <small>Revenue Management</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a href="/entry.html" class="nav-link">
+            <span class="icon">📝</span> New Entry
+          </a>
+          <a href="/entries.html" class="nav-link">
+            <span class="icon">📋</span> All Entries
+          </a>
+          <a href="/dashboard.html" class="nav-link">
+            <span class="icon">📊</span> Dashboard
+          </a>
+        </div>
+        <div class="nav-section admin-only">
+          <div class="nav-section-title">Admin</div>
+          <a href="/admin.html" class="nav-link">
+            <span class="icon">⚙️</span> Master Data
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">A</div>
+          <div>
+            <div class="name">Loading...</div>
+            <div class="role">—</div>
+          </div>
+        </div>
+        <button class="btn-logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header d-flex justify-between align-center flex-wrap gap-2">
+        <div>
+          <h1>All Entries</h1>
+          <p>View and manage billing records</p>
+        </div>
+        <a href="/entry.html" class="btn btn-primary">+ New Entry</a>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar" id="filtersBar">
+        <div class="filter-group">
+          <label>From</label>
+          <input type="date" id="filterFrom" class="form-control">
+        </div>
+        <div class="filter-group">
+          <label>To</label>
+          <input type="date" id="filterTo" class="form-control">
+        </div>
+        <div class="filter-group">
+          <label>Doctor</label>
+          <select id="filterDoctor" class="form-control">
+            <option value="">All Doctors</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Scan Type</label>
+          <select id="filterScanType" class="form-control">
+            <option value="">All Types</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Payment Status</label>
+          <select id="filterStatus" class="form-control">
+            <option value="">All Status</option>
+            <option value="paid">Paid</option>
+            <option value="partial">Partial</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+        <div class="filter-group" style="align-self: flex-end;">
+          <button class="btn btn-primary btn-sm" id="applyFilters">Apply</button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card">
+        <div class="table-container">
+          <table id="entriesTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Patient</th>
+                <th>Scan</th>
+                <th>Doctor</th>
+                <th>Charged</th>
+                <th>Discount</th>
+                <th>Paid</th>
+                <th>Mode</th>
+                <th>Status</th>
+                <th class="admin-only">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="entriesBody">
+              <tr>
+                <td colspan="11" class="text-center text-muted" style="padding: 3rem;">
+                  <div class="spinner"></div>
+                  Loading entries...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+      <!-- Edit Modal -->
+      <div class="modal-overlay" id="editModal">
+        <div class="modal">
+          <div class="modal-header">
+            <h3>Edit Entry</h3>
+            <button class="modal-close" id="closeEditModal">✕</button>
+          </div>
+          <div class="modal-body">
+            <form id="editForm">
+              <input type="hidden" id="editEntryId">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Amount Charged (₹)</label>
+                  <input type="number" id="editAmountCharged" class="form-control" step="0.01">
+                </div>
+                <div class="form-group">
+                  <label>Discount (₹)</label>
+                  <input type="number" id="editDiscount" class="form-control" step="0.01">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Amount Paid (₹)</label>
+                  <input type="number" id="editAmountPaid" class="form-control" step="0.01">
+                </div>
+                <div class="form-group">
+                  <label>Payment Mode</label>
+                  <select id="editPaymentMode" class="form-control">
+                    <option value="Cash">Cash</option>
+                    <option value="Card">Card</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Insurance">Insurance</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Payment Status</label>
+                <select id="editPaymentStatus" class="form-control">
+                  <option value="paid">Paid</option>
+                  <option value="partial">Partial</option>
+                  <option value="pending">Pending</option>
+                </select>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelEdit">Cancel</button>
+            <button class="btn btn-primary" id="saveEdit">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/entries.js"></script>
+</body>
+</html>

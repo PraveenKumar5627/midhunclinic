@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Midhun Clinic</title>
+  <meta name="description" content="Manage master data for the revenue system">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Prevent flashing of unauthorized content */
+    body { display: none; }
+  </style>
+</head>
+<body>
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🏥</div>
+        <div>
+          <h2>Midhun Clinic</h2>
+          <small>Revenue Management</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a href="/entry.html" class="nav-link">
+            <span class="icon">📝</span> New Entry
+          </a>
+          <a href="/entries.html" class="nav-link">
+            <span class="icon">📋</span> All Entries
+          </a>
+          <a href="/dashboard.html" class="nav-link">
+            <span class="icon">📊</span> Dashboard
+          </a>
+        </div>
+        <div class="nav-section admin-only">
+          <div class="nav-section-title">Admin</div>
+          <a href="/admin.html" class="nav-link">
+            <span class="icon">⚙️</span> Master Data
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">A</div>
+          <div>
+            <div class="name">Loading...</div>
+            <div class="role">—</div>
+          </div>
+        </div>
+        <button class="btn-logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header d-flex justify-between align-center">
+        <div>
+          <h1>Master Data</h1>
+          <p>Manage scan types, doctors, and configuration</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 0;">
+        <!-- Tabs Nav -->
+        <div class="tabs">
+          <button class="tab active" data-tab="scans">Scan Types</button>
+          <button class="tab" data-tab="doctors">Referring Doctors</button>
+        </div>
+
+        <!-- Scan Types Tab -->
+        <div class="tab-content active" id="tab-scans" style="padding: 1.5rem;">
+          <div class="d-flex justify-between align-center mb-2">
+            <h3>Manage Scan Types</h3>
+            <button class="btn btn-primary btn-sm" id="addScanBtn">+ Add Scan Type</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Name</th>
+                  <th>Base Price (₹)</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="scanTableBody">
+                <tr><td colspan="4" class="text-center text-muted">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Doctors Tab -->
+        <div class="tab-content" id="tab-doctors" style="padding: 1.5rem;">
+          <div class="d-flex justify-between align-center mb-2">
+            <h3>Manage Referring Doctors</h3>
+            <button class="btn btn-primary btn-sm" id="addDoctorBtn">+ Add Doctor</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Affiliation</th>
+                  <th>Phone</th>
+                  <th>Commission (%)</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="doctorTableBody">
+                <tr><td colspan="5" class="text-center text-muted">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Generic Modal for Add/Edit -->
+    <div class="modal-overlay" id="formModal">
+      <div class="modal" style="max-width: 450px;">
+        <div class="modal-header">
+          <h3 id="modalTitle">Modal Title</h3>
+          <button class="modal-close" id="closeFormModal">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Dynamic Form inserted here by JS -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
